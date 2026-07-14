@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sakira! 🎂</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient background layers -->
+  <div class="sky"></div>
+  <div class="clouds"></div>
+  <canvas id="confetti-canvas"></canvas>
+  <div class="balloons" id="balloons"></div>
+
+  <main class="page">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="sparkle-ring" aria-hidden="true">
+        <span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span><span>✧</span>
+      </div>
+
+      <button class="header-link" id="headerBtn" title="Press for a birthday surprise 🎬">
+        <h1 class="title">
+          <span class="title-line">HAPPY</span>
+          <span class="title-line title-birthday">BIRTHDAY</span>
+          <span class="title-line title-name" id="nameBounce">SAKIRA</span>
+        </h1>
+      </button>
+
+      <p class="subtitle">tap the big title above for a little surprise 🎬</p>
+
+      <a class="name-link"
+         id="nameLink"
+         href="https://www.facebook.com/princes.sakira.9028"
+         target="_blank"
+         rel="noopener noreferrer"
+         title="Visit Sakira's Facebook">
+        <span class="name-link-icon">💌</span>
+        <span>It's Sakira's day! Say hi on Facebook</span>
+        <span class="name-link-arrow">→</span>
+      </a>
+    </section>
+
+    <!-- CAKE / CANDLES -->
+    <section class="cake-section">
+      <h2 class="section-title">Make a wish, Sakira 🌟</h2>
+      <p class="section-sub">
+        Every candle is a message from someone who loves you.
+        <span id="candleCount">0</span> so far — press a flame to read it.
+      </p>
+
+      <div class="cake-wrap">
+        <div class="cake" id="cakeEl">
+          <div class="cake-plate"></div>
+          <div class="candles-row" id="candlesRow">
+            <!-- candles injected by JS -->
+          </div>
+          <div class="cake-top">
+            <div class="drip"></div>
+            <div class="sprinkles"></div>
+          </div>
+          <div class="cake-layer cake-layer-2">
+            <div class="sprinkles"></div>
+          </div>
+          <div class="cake-layer cake-layer-1">
+            <div class="sprinkles"></div>
+          </div>
+          <div class="cake-base-shadow"></div>
+        </div>
+      </div>
+
+      <div class="empty-hint" id="emptyHint">
+        No candles yet — be the first to light one below! 🕯️
+      </div>
+    </section>
+
+    <!-- MESSAGE FORM -->
+    <section class="message-section" id="messageSection">
+      <h2 class="section-title">Light a candle for Sakira 🕯️</h2>
+      <p class="section-sub">Leave a birthday message — it'll appear as a new candle on the cake.</p>
+
+      <form id="messageForm" class="message-form">
+        <div class="field">
+          <label for="senderName">Your name</label>
+          <input type="text" id="senderName" maxlength="30" placeholder="e.g. Ghrey" required>
+        </div>
+        <div class="field">
+          <label for="senderMsg">Your message</label>
+          <textarea id="senderMsg" maxlength="280" rows="3" placeholder="Write your birthday wish here..." required></textarea>
+        </div>
+        <button type="submit" class="btn-light">
+          <span class="btn-flame">🔥</span> Light a Candle
+        </button>
+        <p class="form-note" id="formNote"></p>
+      </form>
+      <p class="share-note">💡 Messages are shared — everyone who opens this page can add one, and Sakira can read them all.</p>
+    </section>
+
+    <footer class="footer">
+      made with 💙 for Sakira's birthday
+    </footer>
+  </main>
+
+  <!-- Modal for reading a candle message -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-flame">🕯️</div>
+      <h3 class="modal-from" id="modalFrom">From</h3>
+      <p class="modal-text" id="modalText"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
